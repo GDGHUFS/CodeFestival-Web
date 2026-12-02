@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 import { dotGridStatic } from '@/styles/dotGrid.css';
 import { theme } from '@/styles/theme.css';
@@ -11,6 +11,10 @@ export const root = style({
   position: 'relative',
   width: '100%',
   height: 'calc(var(--vh, 1vh) * 100)',
+  overflow: 'hidden',
+});
+
+globalStyle(`body:has(${root})`, {
   overflow: 'hidden',
 });
 
